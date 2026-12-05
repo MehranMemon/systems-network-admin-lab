@@ -1,0 +1,32 @@
+name: Lab 7 Ci Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_requests:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      -name: Checkout repository
+       uses: actions/checkout@v4
+
+      -name: Validate project files
+       run: |
+        echo "Checking project structure..."
+
+        test -f app/README.md
+        test -f docker/Dockerfile
+        test -f docs/project-documentation.md
+        test -f .gitignore
+
+        echo "All required files are present!"
+
+      -name: Build Docker image
+       run: |
+         docker build -t lab7-test ./docker
+      -name: CI Completed
+       run: echo "Lab 7 CI Pipeline completed successfully"
